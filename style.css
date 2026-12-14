@@ -1,0 +1,407 @@
+/* ---------- Theme variables ---------- */
+:root,
+[data-theme="dark"] {
+    --bg: #17171c;
+    --panel: #1f1f26;
+    --input: #17171c;
+    --text: #efe6ec;
+    --dim: #b988a1;
+    --border: rgba(220, 190, 121, 0.28);
+    --accent: #f2c14e;       /* gold used as a fill */
+    --accent-ink: #f2c14e;   /* gold used as text */
+    --accent-text: #1c1c22;  /* text on top of a gold fill */
+    --scan: rgba(0, 0, 0, 0.18);
+    --vignette: rgba(0, 0, 0, 0.35);
+}
+
+[data-theme="light"] {
+    --bg: #ebe4ea;
+    --panel: #f6f1f5;
+    --input: #ebe4ea;
+    --text: #27272f;
+    --dim: #8a5a73;
+    --border: rgba(39, 39, 47, 0.22);
+    --accent: #e4b03c;
+    --accent-ink: #8c6208;
+    --accent-text: #27272f;
+    --scan: rgba(39, 39, 47, 0.04);
+    --vignette: rgba(138, 90, 115, 0.12);
+}
+
+/* ---------- Base ---------- */
+* {
+    box-sizing: border-box;
+}
+
+html {
+    background: var(--bg);
+}
+
+body {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.92rem;
+    background: var(--bg);
+    color: var(--text);
+    max-width: 840px;
+    margin: 0 auto;
+    padding: 2.5rem 1.5rem 4rem;
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+/* static scanlines (delete this block to remove them) */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 10;
+    background: repeating-linear-gradient(
+        to bottom,
+        transparent 0,
+        transparent 2px,
+        var(--scan) 3px,
+        transparent 4px
+    );
+}
+
+/* static vignette (delete this block to remove it) */
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 11;
+    background: radial-gradient(ellipse at center, transparent 60%, var(--vignette) 100%);
+}
+
+@keyframes blink {
+    50% { opacity: 0; }
+}
+
+::selection {
+    background: var(--accent);
+    color: var(--accent-text);
+}
+
+/* ---------- Header ---------- */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: 1.75rem;
+}
+
+h1 {
+    margin: 0;
+    font-family: "VT323", monospace;
+    font-weight: 400;
+    font-size: clamp(2.8rem, 9vw, 4.2rem);
+    line-height: 1;
+    color: var(--accent-ink);
+}
+
+/* blinking cursor */
+h1::after {
+    content: "";
+    display: inline-block;
+    width: 0.4em;
+    height: 0.1em;
+    margin-left: 0.2em;
+    background: var(--accent);
+    animation: blink 1s steps(1) infinite;
+}
+
+.prompt {
+    margin-right: 0.3rem;
+}
+
+.tagline {
+    margin: 0.5rem 0 0;
+    color: var(--dim);
+    font-size: 0.8rem;
+}
+
+.tagline::before {
+    content: "# ";
+}
+
+h2 {
+    margin: 0 0 1rem;
+    font-family: "VT323", monospace;
+    font-weight: 400;
+    font-size: 1.9rem;
+    letter-spacing: 0.04em;
+    color: var(--text);
+}
+
+h2::before {
+    content: "$ ./";
+    color: var(--accent-ink);
+}
+
+/* ---------- Terminal window ---------- */
+main {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    padding: 1.25rem 1.5rem 1.75rem;
+}
+
+main::before {
+    content: "user@devtoolbox:~$ ./run --interactive";
+    display: block;
+    margin-bottom: 1.25rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px dashed var(--border);
+    color: var(--dim);
+    font-size: 0.78rem;
+}
+
+/* ---------- Forms ---------- */
+label {
+    display: block;
+    margin: 0.9rem 0 0.35rem;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--dim);
+}
+
+label::before {
+    content: "> ";
+    color: var(--accent-ink);
+}
+
+textarea,
+input[type="text"] {
+    width: 100%;
+    padding: 0.7rem 0.9rem;
+    border: 1px solid var(--border);
+    border-radius: 0;
+    background: var(--input);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 0.9rem;
+    caret-color: var(--accent-ink);
+}
+
+textarea::placeholder,
+input::placeholder {
+    color: var(--dim);
+    opacity: 0.6;
+}
+
+textarea:focus,
+input[type="text"]:focus {
+    outline: none;
+    border-color: var(--accent);
+}
+
+textarea {
+    min-height: 150px;
+    resize: vertical;
+}
+
+.row {
+    display: flex;
+    gap: 1rem;
+}
+
+.row .grow { flex: 1; }
+.row .flags { width: 110px; }
+
+/* ---------- Buttons ----------
+   Order matters: base, then hover, then variants and their hovers. */
+button {
+    font-family: inherit;
+    font-size: 0.85rem;
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: 0;
+    background: transparent;
+    color: var(--text);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+}
+
+button:hover {
+    background: var(--accent);
+    color: var(--accent-text);
+    border-color: var(--accent);
+}
+
+button.primary {
+    border-color: var(--accent-ink);
+    color: var(--accent-ink);
+    font-weight: 700;
+}
+
+button.primary:hover {
+    background: var(--accent);
+    color: var(--accent-text);
+    border-color: var(--accent);
+}
+
+button.ghost {
+    font-size: 0.72rem;
+    color: var(--dim);
+    white-space: nowrap;
+}
+
+button.ghost:hover {
+    background: var(--accent);
+    color: var(--accent-text);
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 1rem;
+}
+
+/* ---------- Tabs ---------- */
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1.25rem;
+}
+
+nav button {
+    border: none;
+    background: transparent;
+    padding: 0.35rem 0.5rem;
+    color: var(--dim);
+}
+
+nav button::before { content: "[ "; }
+nav button::after  { content: " ]"; }
+
+nav button:hover {
+    background: transparent;
+    color: var(--text);
+}
+
+/* .active comes after :hover so the selected tab stays filled and readable */
+nav button.active,
+nav button.active:hover {
+    background: var(--accent);
+    color: var(--accent-text);
+    font-weight: 700;
+}
+
+/* ---------- Output ---------- */
+pre {
+    margin: 1.2rem 0 0;
+    min-height: 3.4rem;
+    padding: 0.9rem 1rem;
+    background: var(--input);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 0.85rem;
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+pre:empty::before {
+    content: "> awaiting input_";
+    color: var(--dim);
+    opacity: 0.8;
+    animation: blink 1.2s steps(1) infinite;
+}
+
+/* ---------- Color tool ---------- */
+.color-layout {
+    display: flex;
+    gap: 1.25rem;
+    align-items: stretch;
+}
+
+input[type="color"] {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 170px;
+    min-height: 170px;
+    padding: 0;
+    border: 1px solid var(--border);
+    border-radius: 0;
+    background: none;
+    cursor: pointer;
+}
+
+input[type="color"]::-webkit-color-swatch-wrapper {
+    padding: 0;
+}
+
+input[type="color"]::-webkit-color-swatch {
+    border: none;
+}
+
+input[type="color"]::-moz-color-swatch {
+    border: none;
+}
+
+.color-values {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 0.6rem;
+}
+
+.color-card {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    padding: 0.7rem 0.9rem;
+    background: var(--input);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+}
+
+.color-label {
+    width: 2.6rem;
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    color: var(--dim);
+}
+
+.color-card code {
+    flex: 1;
+    font-family: inherit;
+    color: var(--text);
+}
+
+.copy-btn {
+    padding: 0.3rem 0.7rem;
+    font-size: 0.7rem;
+}
+
+.color-hint {
+    margin: 0.9rem 0 0;
+    font-size: 0.75rem;
+    color: var(--dim);
+}
+
+/* ---------- Scrollbar ---------- */
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--dim); }
+
+/* ---------- Utility ---------- */
+.hidden {
+    display: none !important;
+}
+
+@media (max-width: 520px) {
+    header { flex-direction: column; }
+    .row { flex-direction: column; gap: 0; }
+    .row .flags { width: 100%; }
+    .color-layout { flex-direction: column; }
+    input[type="color"] { width: 100%; min-height: 120px; }
+}

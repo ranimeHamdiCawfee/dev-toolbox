@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dev Toolbox</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=VT323&display=swap" rel="stylesheet">    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div>
+            <h1><span class="prompt">&gt;_</span> Dev Toolbox</h1>
+            <p class="tagline">Small tools for everyday dev tasks.</p>
+        </div>
+        <button id="theme-toggle" class="ghost" aria-label="Toggle light and dark mode"></button>
+    </header>
+
+    <nav>
+        <button data-target="json" class="active">JSON</button>
+        <button data-target="base64">Base64</button>
+        <button data-target="color">Color</button>
+        <button data-target="regex">Regex</button>
+    </nav>
+
+    <main>
+        <section id="json" class="tool-section">
+            <h2>JSON Tool</h2>
+            <textarea id="json-input" placeholder='{"paste": "your JSON here"}'></textarea>
+            <div class="actions">
+                <button id="json-format" class="primary">Format</button>
+                <button id="json-minify">Minify</button>
+                <button id="json-validate">Validate</button>
+            </div>
+            <pre id="json-output"></pre>
+        </section>
+
+        <section id="base64" class="tool-section hidden">
+            <h2>Base64 Tool</h2>
+            <textarea id="base64-input" placeholder="Enter text or Base64 here..."></textarea>
+            <div class="actions">
+                <button id="base64-encode" class="primary">Encode</button>
+                <button id="base64-decode">Decode</button>
+            </div>
+            <pre id="base64-output"></pre>
+        </section>
+        <section id="color" class="tool-section hidden">
+            <h2>Color Tool</h2>
+            <div class="color-layout">
+                <input type="color" id="color-input" value="#3dff7a" aria-label="Pick a color">
+                <div class="color-values">
+                    <div class="color-card">
+                        <span class="color-label">HEX</span>
+                        <code id="color-hex"></code>
+                        <button class="copy-btn" data-copy="color-hex">Copy</button>
+                    </div>
+                    <div class="color-card">
+                        <span class="color-label">RGB</span>
+                        <code id="color-rgb"></code>
+                        <button class="copy-btn" data-copy="color-rgb">Copy</button>
+                    </div>
+                    <div class="color-card">
+                        <span class="color-label">HSL</span>
+                        <code id="color-hsl"></code>
+                        <button class="copy-btn" data-copy="color-hsl">Copy</button>
+                    </div>
+                </div>
+            </div>
+            <p class="color-hint"># click the swatch to pick a color</p>
+        </section>
+
+        <section id="regex" class="tool-section hidden">
+            <h2>Regex Tool</h2>
+            <div class="row">
+                <div class="grow">
+                    <label for="regex-pattern">Pattern</label>
+                    <input type="text" id="regex-pattern" placeholder="e.g. \d+">
+                </div>
+                <div class="flags">
+                    <label for="regex-flags">Flags</label>
+                    <input type="text" id="regex-flags" placeholder="g i m">
+                </div>
+            </div>
+
+            <label for="regex-text">Test string</label>
+            <textarea id="regex-text"></textarea>
+
+            <label for="regex-replacement">Replacement</label>
+            <input type="text" id="regex-replacement" placeholder="Text to replace matches with">
+
+            <div class="actions">
+                <button id="regex-test" class="primary">Test</button>
+                <button id="regex-extract">Extract matches</button>
+                <button id="regex-replace">Replace</button>
+            </div>
+            <pre id="regex-output"></pre>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
