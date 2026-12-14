@@ -11,6 +11,8 @@ Plain HTML, CSS and JavaScript. No frameworks, no build step, no dependencies.
 ![JavaScript](https://img.shields.io/badge/JavaScript-27272f?style=flat-square&logo=javascript&logoColor=f2c14e)
 ![Dependencies](https://img.shields.io/badge/dependencies-0-3dff7a?style=flat-square)
 
+**[Live demo](https://ranimehamdicawfee.github.io/dev-toolbox/)**
+
 <br>
 <img src="screenshots/hero.png" alt="Dev Toolbox showing the JSON formatter" width="780">
 
